@@ -1,0 +1,36 @@
+﻿@model IEnumerable<EquipmentService.Models.Maintenance>
+
+@{
+    ViewData["Title"] = "Maintenances";
+}
+
+<h2>Maintenances</h2>
+<a asp-action="Create" class="btn btn-primary">Add New Maintenance</a>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Equipment ID</th>
+            <th>Maintenance Date</th>
+            <th>Description</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+         @* cũng có thể là DeviceId  *@
+            <tr> 
+                <td>@item.MaintenanceId</td>
+                <td>@item.MaintenanceDate.ToShortDateString()</td>
+                <td>@item.Description</td>
+                <td>@item.Status</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.MaintenanceId" class="btn btn-warning">Edit</a>
+                    <a asp-action="Details" asp-route-id="@item.MaintenanceId" class="btn btn-info">Details</a>
+                    <a asp-action="Delete" asp-route-id="@item.MaintenanceId" class="btn btn-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

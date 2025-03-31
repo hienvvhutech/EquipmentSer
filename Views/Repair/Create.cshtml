@@ -1,0 +1,39 @@
+﻿@model IEnumerable<EquipmentService.Models.Repair>
+
+@{
+    ViewData["Title"] = "Repairs";
+}
+
+<h2>Repairs</h2>
+<a asp-action="Create" class="btn btn-primary">Add New Repair</a>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Repair Date</th>
+            <th>Description</th>
+            <th>Status</th>
+            <th>Cost</th>
+            <th>Device ID</th>
+            <th>Employee ID</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.RepairDate.ToShortDateString()</td>
+                <td>@item.Description</td>
+                <td>@item.Status</td>
+                <td>@item.Cost</td>
+                <td>@item.DeviceId</td>
+                <td>@item.EmployeeId</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.RepairId" class="btn btn-warning">Edit</a>
+                    <a asp-action="Details" asp-route-id="@item.RepairId" class="btn btn-info">Details</a>
+                    <a asp-action="Delete" asp-route-id="@item.RepairId" class="btn btn-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

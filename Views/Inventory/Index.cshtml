@@ -1,0 +1,35 @@
+﻿@model IEnumerable<EquipmentService.Models.Inventory>
+
+@{
+    ViewData["Title"] = "Inventories";
+}
+
+<h2>Inventories</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Device ID</th>
+            <th>Inventory Date</th>
+            <th>Condition</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var inventory in Model)
+        {
+            <tr>
+                <td>@inventory.DeviceId</td>
+                <td>@inventory.InventoryDate.ToShortDateString()</td>
+                <td>@inventory.Condition</td>
+                <td>
+                    <a asp-page="./Edit" asp-route-id="@inventory.InventoryId">Edit</a> |
+                    <a asp-page="./Details" asp-route-id="@inventory.InventoryId">Details</a> |
+                    <a asp-page="./Delete" asp-route-id="@inventory.InventoryId">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-page="./Create" class="btn btn-primary">Create New Inventory</a>
